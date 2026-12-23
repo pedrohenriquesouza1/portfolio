@@ -35,6 +35,10 @@ test.describe("HTML pré-renderizado", () => {
 
   test("entrega a Home sem JavaScript", async ({ page }) => {
     await checkHome(page);
+    await expect(page.getByRole("navigation").getByRole("link")).toHaveCount(4);
+    await expect(page.getByRole("article")).toHaveCount(3);
+    await expect(page.locator("#projetos > div")).toHaveCSS("opacity", "1");
+    await expect(page.getByRole("contentinfo").getByRole("link")).toHaveCount(3);
   });
 });
 
@@ -136,4 +140,79 @@ test("menu e âncoras por teclado", async ({ page }) => {
       ratio: 1,
     });
   }
+});
+
+test("ações da abertura e projetos com movimento reduzido", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForFunction(() => history.scrollRestoration === "manual");
+  const projects = page.getByRole("link", { name: "Ver projetos" });
+  await expect(page.getByRole("link", { name: "Conversar no LinkedIn" })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/pedro-henrique-38146a381/",
+  );
+  await projects.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/#projetos");
+  await expect(page.locator("#projetos")).toBeFocused();
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.locator("article img").first().hover();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Projetos selecionados" })).toBeInViewport();
+  await page.goBack();
+  await expect(page).toHaveURL("/");
+});
+
+test("projetos e mídias locais sem IntersectionObserver", async ({ page }) => {
+  await page.addInitScript(() => Reflect.deleteProperty(window, "IntersectionObserver"));
+  await page.goto("/");
+  await page.waitForFunction(() => history.scrollRestoration === "manual");
+  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.locator("#projetos > div")).toHaveCSS("opacity", "1");
+  await page.locator("#projetos").scrollIntoViewIfNeeded();
+  await page.locator("#tecnologias").scrollIntoViewIfNeeded();
+  await expect(page.locator("main img")).toHaveCount(14);
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
+      ),
+    )
+    .toBe(true);
+});
+
+test("preserva títulos, setas e acesso aos canais em janelas menores", async ({ page }, info) => {
+  const narrow = info.project.name === "celular";
+  await page.setViewportSize(narrow ? { width: 320, height: 240 } : { width: 768, height: 860 });
+  await page.goto("/");
+  await page.waitForFunction(() => history.scrollRestoration === "manual");
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const titles = page.locator("article h3");
+  await expect(titles).toHaveCount(3);
+  expect(
+    await titles.evaluateAll((headings) =>
+      headings.every((heading) => {
+        const range = document.createRange();
+        range.selectNodeContents(heading.firstChild!);
+        const arrow = heading.querySelector("svg")!.getBoundingClientRect();
+        return (
+          range.getBoundingClientRect().right < arrow.left &&
+          arrow.right <= heading.getBoundingClientRect().right
+        );
+      }),
+    ),
+  ).toBe(true);
+  const trigger = page.getByRole("button", { name: "Entre em contato comigo" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  if (narrow) expect(await dialog.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await page.keyboard.press("Shift+Tab");
+  const email = dialog.getByRole("link", { name: /Enviar e-mail/ });
+  await expect(email).toBeFocused();
+  await expect(email).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
 });
