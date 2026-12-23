@@ -155,16 +155,22 @@ html:has(.contact-dialog[open]) {
   }
 }
 
-@media (width < 48rem) {
+@media (width < 48rem) and (scripting: enabled) {
   #navigation {
     transition:
       opacity 250ms,
-      translate 250ms,
-      visibility 250ms;
+      translate 250ms;
   }
 
   #navigation[data-open="false"] {
+    /* Ao abrir, Tab precisa alcançar os links antes do primeiro quadro. */
+    transition:
+      opacity 250ms,
+      translate 250ms,
+      visibility 0s 250ms;
     visibility: hidden;
+    interactivity: inert;
+    pointer-events: none;
     opacity: 0;
     translate: 0 -0.5rem;
   }
@@ -180,9 +186,6 @@ html:has(.contact-dialog[open]) {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    visibility: visible;
-    opacity: 1;
-    translate: none;
     border: 0;
   }
 }
