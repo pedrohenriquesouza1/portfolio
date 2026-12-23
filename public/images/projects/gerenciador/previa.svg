@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="system-ui, sans-serif">
+  <rect width="900" height="620" fill="#edf1f5"/>
+  <rect width="900" height="76" rx="7" fill="#2c4054"/>
+  <path d="M19 22h10l8 29h26l6-22H32m10 31h1m15 0h1" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <g text-anchor="middle" fill="white">
+    <text x="450" y="47" font-size="26">Prévia ilustrativa</text>
+    <rect x="217" y="100" width="224" height="36" rx="7" fill="#2c4054"/>
+    <text x="329" y="124" font-size="18">Estoque</text>
+    <rect x="455" y="100" width="228" height="36" rx="7" fill="#ddd"/>
+    <text x="569" y="124" font-size="18" fill="#333">Vendas / Clientes</text>
+  </g>
+  <rect x="217" y="150" width="466" height="410" rx="10" fill="white"/>
+  <g fill="#293d52" font-size="17">
+    <text x="238" y="191" font-size="23" font-weight="bold">Novo Produto</text>
+    <text x="238" y="237">Nome do Produto</text>
+    <text x="238" y="321">Valor de Custo</text>
+    <text x="464" y="321">Valor de Venda</text>
+    <text x="238" y="405">Quantidade</text>
+  </g>
+  <g fill="#fafafa" stroke="#d7d7d7">
+    <rect x="238" y="250" width="424" height="38" rx="7"/>
+    <rect x="238" y="334" width="202" height="38" rx="7"/>
+    <rect x="464" y="334" width="198" height="38" rx="7"/>
+    <rect x="238" y="418" width="424" height="38" rx="7"/>
+  </g>
+  <rect x="238" y="478" width="424" height="45" rx="7" fill="#2483b9"/>
+  <text x="450" y="507" fill="white" font-size="18" text-anchor="middle">Adicionar</text>
+  <rect x="217" y="577" width="466" height="90" rx="10" fill="white"/>
+  <text x="238" y="610" fill="#293d52" font-size="20" font-weight="bold">Buscar no Estoque</text>
+</svg>

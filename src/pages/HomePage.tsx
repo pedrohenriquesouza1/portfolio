@@ -1,3 +1,4 @@
+import { ProjectsSection } from "../components/ProjectsSection";
 import { home } from "../locales/pt-BR";
 
 export default function HomePage() {
@@ -8,6 +9,7 @@ export default function HomePage() {
       <h1 className="py-16 text-display leading-[1.13] font-semibold wrap-anywhere text-title">
         {home.title}
       </h1>
+      <ProjectsSection />
     </>
   );
 }

@@ -74,3 +74,22 @@
     }
   }
 }
+
+@keyframes show-projects {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects-visible {
+    animation: show-projects 420ms ease-out;
+  }
+}
+
+.projects-visible:focus-within {
+  opacity: 1 !important;
+}
