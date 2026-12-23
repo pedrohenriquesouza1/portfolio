@@ -1,4 +1,7 @@
 export const home = {
+  technologies: "Tecnologias",
+  studying: "Em aprofundamento",
+  studyTopic: "Fundamentos de back-end",
   projects: "Projetos selecionados",
   title: "Desenvolvedor de sites e ferramentas web.",
   description:

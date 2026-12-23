@@ -1,3 +1,4 @@
+import { TechnologiesSection } from "../components/TechnologiesSection";
 import { ProjectsSection } from "../components/ProjectsSection";
 import { home } from "../locales/pt-BR";
 
@@ -10,6 +11,7 @@ export default function HomePage() {
         {home.title}
       </h1>
       <ProjectsSection />
+      <TechnologiesSection />
     </>
   );
 }

@@ -24,3 +24,21 @@ test("mantém os projetos em ordem editorial e sinaliza as capas provisórias", 
   expect(within(section).getAllByRole("img", { name: /prévia ilustrativa/i })).toHaveLength(2);
   expect(within(section).queryByRole("link")).toBeNull();
 });
+
+test("distingue as tecnologias em aprofundamento e mantém a ordem dos rótulos", () => {
+  render(<HomePage />);
+  const section = within(screen.getByRole("region", { name: "Tecnologias" }));
+  expect(section.getByRole("heading", { level: 3 }).textContent).toBe("Em aprofundamento");
+  expect(section.getByText("Fundamentos de back-end")).toBeTruthy();
+  expect(
+    section.getAllByRole("list").map((list) =>
+      within(list)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ),
+  ).toEqual([
+    ["JavaScript", "TypeScript", "React", "HTML5", "CSS", "Tailwind CSS", "Git", "GitHub", "Vite"],
+    ["Node.js", "Express"],
+  ]);
+  expect(section.queryByRole("img")).toBeNull();
+});
