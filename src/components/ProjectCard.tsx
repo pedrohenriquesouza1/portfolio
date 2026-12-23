@@ -6,7 +6,7 @@ export function ProjectCard({ project, featured }: { project: ProjectPreview; fe
     <article className={featured ? "md:col-span-2" : "min-w-0"}>
       <div className="group">
         <div
-          className={`grid place-items-center overflow-hidden rounded-xl ${featured ? "aspect-[20/11] bg-[#34322f]" : "aspect-[99/70] bg-[#2e3237]"}`}
+          className={`grid place-items-center overflow-hidden rounded-xl ${featured ? "aspect-[20/11] bg-[#34322f]" : "aspect-[99/70] bg-[#2e3237] [article:last-child_&]:bg-[#27292c]"}`}
         >
           <img
             src={project.cover}
@@ -18,7 +18,7 @@ export function ProjectCard({ project, featured }: { project: ProjectPreview; fe
           />
         </div>
         <h3
-          className={`mt-4 flex items-center justify-between gap-3 wrap-anywhere md:mt-6 ${featured ? "text-2xl md:text-[1.875rem]" : "text-[1.3125rem] font-medium md:text-2xl"}`}
+          className={`mt-4 flex items-center justify-between gap-2 tracking-[-0.04em] wrap-anywhere md:mt-6 ${featured ? "text-2xl md:text-[1.875rem]" : "text-[1.3125rem] font-medium md:text-2xl"}`}
         >
           {project.title}
           <Arrow className="size-5 shrink-0 text-action md:size-6" />

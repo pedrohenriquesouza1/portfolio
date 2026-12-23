@@ -28,7 +28,7 @@ export function ProjectsSection() {
     <section
       id="projetos"
       aria-labelledby="projects-title"
-      className="border-b border-rule py-14 md:py-24"
+      className="border-b border-rule py-16 md:py-24"
       tabIndex={-1}
     >
       <h2 id="projects-title">{home.projects}</h2>

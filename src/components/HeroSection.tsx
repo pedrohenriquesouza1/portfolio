@@ -4,11 +4,11 @@ import { Arrow } from "./Arrow";
 
 export function HeroSection() {
   return (
-    <section aria-labelledby="hero-title" className="pt-16 pb-14 md:py-[6.25rem]">
+    <section aria-labelledby="hero-title" className="pt-16 pb-13 md:py-[6.25rem]">
       <h1 id="hero-title" className="text-display wrap-anywhere">
         <span className="block max-w-[43rem] text-balance">{home.title}</span>
       </h1>
-      <p className="mt-5 max-w-[40rem] text-[1.0625rem] md:mt-7 md:text-xl md:leading-[1.6]">
+      <p className="mt-6 max-w-[40rem] text-balance text-[1.0625rem] md:mt-8 md:text-xl md:leading-[1.6]">
         {home.description}
       </p>
       <div className="mt-7 flex flex-col items-center gap-2 sm:flex-row sm:gap-8 md:mt-9">

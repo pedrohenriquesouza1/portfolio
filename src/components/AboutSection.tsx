@@ -7,7 +7,7 @@ export function AboutSection() {
       id="sobre"
       aria-labelledby="about-title"
       tabIndex={-1}
-      className="flex flex-col justify-between gap-3 border-y border-rule py-6 md:flex-row md:items-center md:gap-8 md:py-11"
+      className="flex flex-col justify-between gap-3 border-y border-rule py-5 md:flex-row md:items-center md:gap-8 md:py-7"
     >
       <p className="md:text-[1.0625rem]">{home.about}</p>
       <h2

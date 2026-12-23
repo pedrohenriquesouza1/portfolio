@@ -15,7 +15,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="min-h-screen bg-canvas text-copy">
+      <body className="min-h-screen bg-canvas text-copy antialiased">
         {children}
         <ScrollRestoration />
         <Scripts />
