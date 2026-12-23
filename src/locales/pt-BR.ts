@@ -1,4 +1,8 @@
 export const home = {
+  viewProjects: "Ver projetos",
+  linkedIn: "Conversar no LinkedIn",
+  about: "Um pouco sobre minha trajetória, meus conhecimentos e o que posso fazer.",
+  aboutLabel: "Sobre mim",
   technologies: "Tecnologias",
   studying: "Em aprofundamento",
   studyTopic: "Fundamentos de back-end",
@@ -21,3 +25,15 @@ export const channels = [
   { id: "github", label: "GitHub", action: "Ver perfil" },
   { id: "email", label: "E-mail", action: "Enviar e-mail" },
 ] as const;
+
+export const navigation = {
+  label: "Principal",
+  open: "Abrir menu",
+  close: "Fechar menu",
+  links: [
+    { id: "sobre", label: "Sobre" },
+    { id: "projetos", label: "Projetos" },
+    { id: "tecnologias", label: "Tecnologias" },
+    { id: "contato", label: "Contato" },
+  ],
+};

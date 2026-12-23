@@ -103,3 +103,37 @@ test("contato preserva o foco, a rolagem e os canais do rodapé", async ({ page 
   await expect(trigger).toBeFocused();
   await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
 });
+
+test("menu e âncoras por teclado", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForFunction(() => history.scrollRestoration === "manual");
+  const nav = page.getByRole("navigation", { name: "Principal" });
+  const toggle = page.getByRole("button", { name: "Abrir menu" });
+  const mobile = page.viewportSize()?.width === 390;
+  if (mobile) {
+    await expect(nav).toBeHidden();
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "Fechar menu" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await page.keyboard.press("Tab");
+    await expect(nav.getByRole("link").first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(toggle).toBeFocused();
+    await expect(nav).toBeHidden();
+  }
+  for (const id of ["sobre", "projetos", "tecnologias", "contato"]) {
+    if (mobile) await toggle.click();
+    const link = nav.locator(`a[href="/#${id}"]`);
+    await expect(link).toBeVisible();
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(`/#${id}`);
+    if (mobile) await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator(`#${id}`).getByRole("heading", { level: 2 })).toBeInViewport({
+      ratio: 1,
+    });
+  }
+});
