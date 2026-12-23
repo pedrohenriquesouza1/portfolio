@@ -5,7 +5,7 @@ export default function HomePage() {
     <>
       <title>{home.title}</title>
       <meta name="description" content={home.description} />
-      <h1 className="py-16 text-hero leading-[1.13] font-semibold wrap-anywhere text-heading">
+      <h1 className="py-16 text-display leading-[1.13] font-semibold wrap-anywhere text-title">
         {home.title}
       </h1>
     </>

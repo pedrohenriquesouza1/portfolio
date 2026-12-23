@@ -13,7 +13,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="min-h-screen bg-page text-body">
+      <body className="min-h-screen bg-canvas text-copy">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -24,7 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <main className="mx-auto max-w-70rem px-5">
+    <main className="mx-auto max-w-site px-5">
       <Outlet />
     </main>
   );
