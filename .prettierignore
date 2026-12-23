@@ -1,0 +1,8 @@
+# Referências originais mantidas como recebidas
+AGENTS.md
+docs/design.md
+docs/implementacao.md
+docs/produto.md
+
+# Arquivo gerado pelo npm
+package-lock.json

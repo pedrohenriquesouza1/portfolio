@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+:root {
+  --container-70rem: 70rem;
+  --color-page: #18191b;
+  --color-heading: #f1f1f0;
+  --color-body: #b8b9bc;
+  --color-link: #dbdcdf;
+  --color-divider: #363739;
+  --text-hero: clamp(2.375rem, 1.5rem + 3.2vw, 4rem);
+}

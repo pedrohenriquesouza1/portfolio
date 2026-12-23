@@ -1,0 +1,28 @@
+# Dependências e saídas geradas
+node_modules/
+.react-router/
+build/
+dist/
+.vite/
+*.tsbuildinfo
+.eslintcache
+
+# Planejamento, evidências e resultados locais
+.planning/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.log
+
+# Credenciais e configurações da máquina
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+.npmrc
+*.pem
+*.key
+.DS_Store
