@@ -52,3 +52,54 @@ test("hidrata a Home sem erros", async ({ page }) => {
   await page.waitForFunction(() => history.scrollRestoration === "manual");
   expect(errors).toEqual([]);
 });
+
+test("contato preserva o foco, a rolagem e os canais do rodapé", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForFunction(() => history.scrollRestoration === "manual");
+  const trigger = page.getByRole("button", { name: "Entre em contato comigo" });
+  const modal = page.getByRole("dialog", { name: "Vamos conversar?" });
+  const close = modal.getByRole("button", { name: "Fechar janela de contato" });
+  const footer = page.getByRole("contentinfo");
+  await trigger.focus();
+  const before = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Enter");
+  await expect(modal).toBeVisible();
+  await expect(close).toBeFocused();
+  await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
+  expect(page.context().pages()).toHaveLength(1);
+  expect(new URL(page.url()).pathname).toBe("/");
+  const links = modal.getByRole("link");
+  const expected = [
+    "https://www.linkedin.com/in/pedro-henrique-38146a381/",
+    "https://github.com/pedrohenriquesouza1",
+    "mailto:ph3781838@gmail.com",
+  ];
+  await expect(links).toHaveCount(3);
+  await expect(links).toHaveText([
+    /LinkedIn.*Conversar/,
+    /GitHub.*Ver perfil/,
+    /E-mail.*Enviar e-mail/,
+  ]);
+  for (const [i, href] of expected.entries()) {
+    await expect(links.nth(i)).toHaveAttribute("href", href);
+    await expect(footer.getByRole("link").nth(i)).toHaveAttribute("href", href);
+  }
+  await page.keyboard.press("Shift+Tab");
+  await expect(links.last()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+  await trigger.click();
+  await close.click();
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await expect(modal).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+});

@@ -93,3 +93,60 @@
 .projects-visible:focus-within {
   opacity: 1 !important;
 }
+
+@layer components {
+  .cta {
+    @apply inline-flex min-h-[3.25rem] w-full items-center justify-center gap-4 rounded-lg bg-title px-5 py-3 text-[0.9375rem] font-medium text-canvas hover:bg-action sm:w-auto md:text-base;
+  }
+}
+
+html:has(.contact-dialog[open]) {
+  overflow: hidden;
+}
+
+.contact-dialog {
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 220ms,
+    scale 220ms,
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+
+.contact-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+  opacity: 0;
+  transition:
+    opacity 220ms,
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+
+.contact-dialog[open],
+.contact-dialog[open]::backdrop {
+  opacity: 1;
+  scale: 1;
+}
+
+@starting-style {
+  .contact-dialog[open] {
+    scale: 0.96;
+  }
+  .contact-dialog[open],
+  .contact-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog::backdrop {
+    transition: none;
+  }
+}
+
+@media (scripting: none) {
+  #contato button {
+    display: none;
+  }
+}

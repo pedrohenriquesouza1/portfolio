@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Footer } from "./components/Footer";
 import "./index.css";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -24,8 +25,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <main className="mx-auto max-w-site px-5">
-      <Outlet />
-    </main>
+    <>
+      <main className="mx-auto max-w-site px-5">
+        <Outlet />
+      </main>
+      <Footer />
+    </>
   );
 }
