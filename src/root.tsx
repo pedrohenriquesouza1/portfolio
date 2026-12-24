@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
 import "./index.css";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -13,7 +15,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="min-h-screen bg-page text-body">
+      <body className="min-h-screen bg-canvas text-copy antialiased">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -24,8 +26,12 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <main className="mx-auto max-w-70rem px-5">
-      <Outlet />
-    </main>
+    <>
+      <Header />
+      <main className="mx-auto max-w-site px-5">
+        <Outlet />
+      </main>
+      <Footer />
+    </>
   );
 }

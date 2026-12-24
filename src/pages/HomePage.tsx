@@ -1,3 +1,8 @@
+import { AboutSection } from "../components/AboutSection";
+import { ContactSection } from "../components/ContactSection";
+import { HeroSection } from "../components/HeroSection";
+import { ProjectsSection } from "../components/ProjectsSection";
+import { TechnologiesSection } from "../components/TechnologiesSection";
 import { home } from "../locales/pt-BR";
 
 export default function HomePage() {
@@ -5,9 +10,11 @@ export default function HomePage() {
     <>
       <title>{home.title}</title>
       <meta name="description" content={home.description} />
-      <h1 className="py-16 text-hero leading-[1.13] font-semibold wrap-anywhere text-heading">
-        {home.title}
-      </h1>
+      <HeroSection />
+      <AboutSection />
+      <ProjectsSection />
+      <TechnologiesSection />
+      <ContactSection />
     </>
   );
 }
