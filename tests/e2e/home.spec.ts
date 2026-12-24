@@ -34,18 +34,23 @@ async function checkHome(page: Page) {
     await expect(heading).toHaveCSS("font-size", "38px");
     const sideMargin = 20;
     const layout = await heading.evaluate((element) => {
-      const rect = element.getBoundingClientRect();
-      const availableWidth = document.documentElement.clientWidth;
+      const bounds = (node: Element) => {
+        const { left, width, right } = node.getBoundingClientRect();
+        return { left, width, right };
+      };
       return {
-        availableWidth,
-        width: rect.width,
-        left: rect.left,
-        right: availableWidth - rect.right,
+        innerWidth: window.innerWidth,
+        clientWidth: document.documentElement.clientWidth,
+        body: bounds(document.body),
+        main: bounds(element.closest("main")!),
+        h1: bounds(element),
       };
     });
-    expect(layout.width).toBe(layout.availableWidth - 2 * sideMargin);
-    expect(layout.left).toBe(sideMargin);
-    expect(layout.right).toBe(sideMargin);
+    const { body, h1 } = layout;
+    const diagnostic = `Medidas da Home em px: ${JSON.stringify(layout)}`;
+    expect(h1.width, diagnostic).toBe(body.width - 2 * sideMargin);
+    expect(h1.left - body.left, diagnostic).toBe(sideMargin);
+    expect(body.right - h1.right, diagnostic).toBe(sideMargin);
   }
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(24, 25, 27)");
   await expectNoHorizontalOverflow(page);
