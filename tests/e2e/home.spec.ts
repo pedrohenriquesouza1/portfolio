@@ -2,6 +2,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 const title = "Desenvolvedor de sites e ferramentas web.";
 
+async function expectNoHorizontalOverflow(page: Page) {
+  const { scrollWidth, clientWidth } = await page.locator("html").evaluate((root) => ({
+    scrollWidth: root.scrollWidth,
+    clientWidth: root.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+}
+
 async function checkHome(page: Page) {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
@@ -24,10 +32,28 @@ async function checkHome(page: Page) {
   }
   if (width === 390) {
     await expect(heading).toHaveCSS("font-size", "38px");
-    await expect(heading).toHaveCSS("width", "350px");
+    const sideMargin = 20;
+    const layout = await heading.evaluate((element) => {
+      const bounds = (node: Element) => {
+        const { left, width, right } = node.getBoundingClientRect();
+        return { left, width, right };
+      };
+      return {
+        innerWidth: window.innerWidth,
+        clientWidth: document.documentElement.clientWidth,
+        body: bounds(document.body),
+        main: bounds(element.closest("main")!),
+        h1: bounds(element),
+      };
+    });
+    const { body, h1 } = layout;
+    const diagnostic = `Medidas da Home em px: ${JSON.stringify(layout)}`;
+    expect(h1.width, diagnostic).toBe(body.width - 2 * sideMargin);
+    expect(h1.left - body.left, diagnostic).toBe(sideMargin);
+    expect(body.right - h1.right, diagnostic).toBe(sideMargin);
   }
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(24, 25, 27)");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expectNoHorizontalOverflow(page);
 }
 
 test.describe("HTML pré-renderizado", () => {
@@ -188,7 +214,7 @@ test("preserva títulos, setas e acesso aos canais em janelas menores", async ({
   await page.goto("/");
   await page.waitForFunction(() => history.scrollRestoration === "manual");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expectNoHorizontalOverflow(page);
   const titles = page.locator("article h3");
   await expect(titles).toHaveCount(3);
   expect(
