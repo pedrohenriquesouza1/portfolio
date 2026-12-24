@@ -2,6 +2,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 const title = "Desenvolvedor de sites e ferramentas web.";
 
+async function expectNoHorizontalOverflow(page: Page) {
+  const { scrollWidth, clientWidth } = await page.locator("html").evaluate((root) => ({
+    scrollWidth: root.scrollWidth,
+    clientWidth: root.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+}
+
 async function checkHome(page: Page) {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
@@ -24,10 +32,23 @@ async function checkHome(page: Page) {
   }
   if (width === 390) {
     await expect(heading).toHaveCSS("font-size", "38px");
-    await expect(heading).toHaveCSS("width", "350px");
+    const sideMargin = 20;
+    const layout = await heading.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      const availableWidth = document.documentElement.clientWidth;
+      return {
+        availableWidth,
+        width: rect.width,
+        left: rect.left,
+        right: availableWidth - rect.right,
+      };
+    });
+    expect(layout.width).toBe(layout.availableWidth - 2 * sideMargin);
+    expect(layout.left).toBe(sideMargin);
+    expect(layout.right).toBe(sideMargin);
   }
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(24, 25, 27)");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expectNoHorizontalOverflow(page);
 }
 
 test.describe("HTML pré-renderizado", () => {
@@ -188,7 +209,7 @@ test("preserva títulos, setas e acesso aos canais em janelas menores", async ({
   await page.goto("/");
   await page.waitForFunction(() => history.scrollRestoration === "manual");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expectNoHorizontalOverflow(page);
   const titles = page.locator("article h3");
   await expect(titles).toHaveCount(3);
   expect(
