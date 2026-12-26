@@ -71,7 +71,7 @@ export function ContactModal({
                 >
                   {action}
                   {id !== "email" && (
-                    <Arrow className="size-4 -rotate-45 transition-transform duration-180 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
+                    <Arrow className="size-4 -rotate-45 transition-transform duration-180 group-hover:translate-x-[3px] group-hover:translate-y-[-3px]" />
                   )}
                 </span>
               </a>

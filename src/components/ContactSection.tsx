@@ -12,10 +12,10 @@ export function ContactSection() {
       id="contato"
       tabIndex={-1}
       aria-labelledby="contact-title"
-      className="py-[4.5rem] text-center md:py-24"
+      className="py-18 text-center md:py-24"
     >
       <h2 id="contact-title">{contact.title}</h2>
-      <p className="mx-auto mt-5 max-w-[30.625rem] tracking-[-0.008em] md:text-[1.0625rem]">
+      <p className="mx-auto mt-5 max-w-122.5 tracking-[-0.008em] md:text-[1.0625rem]">
         {contact.description}
       </p>
       <button
