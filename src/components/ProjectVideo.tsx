@@ -58,7 +58,7 @@ export function ProjectVideo({ src, poster, alt }: VideoProps) {
     );
 
   return (
-    <div className="relative">
+    <div className="text-center">
       <video
         ref={video}
         className="aspect-video w-full rounded-xl bg-black object-contain"

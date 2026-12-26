@@ -14,13 +14,16 @@ export const studying = [
   { name: "Express", icon: "express", monochrome: true },
 ] as const;
 
-export const projectTechnologies = [
-  ...technologies.map(({ name }) => name),
-  ...studying.map(({ name }) => name),
-  "localStorage",
-  "jsPDF",
-  "jsPDF-AutoTable",
-  "Inquirer",
-  "Chalk",
-  "Jest",
+const projectIcons = [
+  ...technologies,
+  ...studying,
+  { name: "localStorage", icon: "storage" },
+  { name: "jsPDF", icon: "pdf" },
+  { name: "jsPDF-AutoTable", icon: "table" },
+  { name: "Inquirer", icon: "prompt" },
+  { name: "Chalk", icon: "chalk" },
+  { name: "Jest", icon: "jest" },
 ] as const;
+
+export const projectTechnologies = projectIcons.map(({ name }) => name);
+export const technologyIcons = new Map(projectIcons.map((item) => [item.name, item]));

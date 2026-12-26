@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme inline {
   --font-sans: Manrope, system-ui, sans-serif;
@@ -99,6 +99,11 @@
 }
 
 @layer components {
+  .project-page {
+    @apply mx-auto max-w-200 py-16 md:py-24 2xl:max-w-220;
+    --article-size: clamp(1.125rem, 0.875rem + 0.375vw, 1.25rem);
+  }
+
   .cta {
     @apply inline-flex min-h-13 w-full items-center justify-center gap-4 rounded-lg bg-title px-6 py-3 text-[0.9375rem] font-medium text-canvas hover:bg-action sm:w-auto md:text-base;
   }

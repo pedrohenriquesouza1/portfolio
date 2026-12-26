@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { ArticleText } from "../components/ArticleText";
 import { ProjectVideo } from "../components/ProjectVideo";
 import { readProject } from "../data/projectContent";
+import { technologyIcons } from "../data/technologies";
 import { projects } from "../data/projects";
 import { home, internal, name } from "../locales/pt-BR";
 import type { Project } from "../types/project";
@@ -21,10 +22,10 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
   const video = "video" in demo ? demo.video : undefined;
 
   return (
-    <article className="py-16 md:py-24">
+    <article className="project-page">
       <title>{`${title} · ${name}`}</title>
       <meta name="description" content={summary} />
-      <header className="mx-auto max-w-176">
+      <header>
         <time className="text-sm text-action" dateTime={String(year)}>
           {year}
         </time>
@@ -32,7 +33,7 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
         <p className="mt-6 text-[1.0625rem] md:text-xl">{summary}</p>
       </header>
       <section aria-labelledby="demo-title" className="my-14 md:my-20">
-        <h2 id="demo-title" className="mx-auto mb-7 max-w-176">
+        <h2 id="demo-title" className="mb-7">
           {internal.demo}
         </h2>
         <figure>
@@ -52,7 +53,7 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
               />
             </picture>
           )}
-          <figcaption id="demo-description" className="mt-5">
+          <figcaption id="demo-description" className="mt-5 text-center">
             <ArticleText text={description} mediaLink={gif} />
           </figcaption>
         </figure>
@@ -60,22 +61,40 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
       <ArticleText text={story} />
       <section
         aria-labelledby="project-tech"
-        className="mx-auto my-14 max-w-176 border-y border-rule py-10"
+        className="my-14 border-y border-rule py-10 text-center md:py-12"
       >
         <h2 id="project-tech">{home.technologies}</h2>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-action">
-          {technologies.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
+        <ul className="mt-9 flex flex-wrap justify-center gap-y-7 text-sm text-action md:text-base 2xl:text-lg">
+          {technologies.map((tech) => {
+            const item = technologyIcons.get(tech);
+            return (
+              <li
+                key={tech}
+                className="flex w-1/2 flex-col items-center gap-3 wrap-anywhere sm:w-auto sm:flex-1"
+              >
+                {item && (
+                  <img
+                    src={`/icons/${item.icon}.svg`}
+                    alt=""
+                    width={42}
+                    height={42}
+                    loading="lazy"
+                    className={`size-8.5 md:size-10.5 ${"monochrome" in item ? "brightness-0 invert-90" : ""}`}
+                  />
+                )}
+                {tech}
+              </li>
+            );
+          })}
         </ul>
       </section>
       <ArticleText text={result} />
       {(site || repository) && (
-        <section aria-labelledby="project-access" className="mx-auto mt-14 max-w-176">
+        <section aria-labelledby="project-access" className="mt-14 text-center">
           <h2 id="project-access">{internal.access}</h2>
-          <div className="mt-6 flex flex-wrap items-center gap-6">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
             {site && (
-              <a className="cta" href={site}>
+              <a className="cta min-h-14 px-8 text-base md:text-lg" href={site}>
                 {internal.site}
               </a>
             )}
