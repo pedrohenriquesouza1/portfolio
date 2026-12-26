@@ -5,6 +5,8 @@ export const gerenciador = {
   year: 2026,
   technologies: ["JavaScript", "localStorage", "jsPDF", "jsPDF-AutoTable"],
   demo: {
+    video: "/images/projects/gerenciador/gerenciador-demo.mp4",
+    aspectRatio: "800 / 704",
     description:
       "Adicionar um produto, informar parcelas e primeira cobrança, confirmar a venda e exibir o PDF com vencimentos.",
   },

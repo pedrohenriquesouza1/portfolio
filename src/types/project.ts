@@ -14,7 +14,11 @@ export interface Project extends ProjectPreview {
   demo:
     | { gif: `/images/projects/${string}.gif`; alt: string }
     | { description: string }
-    | { video: `/videos/${string}.mp4` | `/images/projects/${string}.mp4`; description?: string };
+    | {
+        video: `/videos/${string}.mp4` | `/images/projects/${string}.mp4`;
+        aspectRatio?: `${number} / ${number}`;
+        description?: string;
+      };
   site?: `https://${string}`;
   repository?: `https://${string}`;
 }

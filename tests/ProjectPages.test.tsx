@@ -77,14 +77,15 @@ test.each(projects)("renderiza $slug em ordem editorial com dados do catálogo",
     expect(screen.getByRole("link", { name: "Ver projeto" }).getAttribute("href")).toBe(
       project.site,
     );
-  if ("video" in project.demo) {
-    const videos = document.querySelectorAll("video");
-    expect(videos).toHaveLength(1);
-    expect(videos[0]?.getAttribute("src")).toBe(project.demo.video);
-    expect(screen.getByText(/No terminal, informo o caminho/)).toBeTruthy();
-    fireEvent.error(videos[0]!);
-    expect(screen.getByRole("img").getAttribute("src")).toBe(project.cover);
-  }
+  const videos = document.querySelectorAll("video");
+  expect(videos).toHaveLength(1);
+  expect(videos[0]?.getAttribute("src")).toBe(project.demo.video);
+  const caption = document.getElementById("demo-description");
+  expect(caption?.textContent).toContain(
+    "description" in project.demo ? project.demo.description : "No terminal, informo o caminho",
+  );
+  fireEvent.error(videos[0]!);
+  expect(screen.getByRole("img").getAttribute("src")).toBe(project.cover);
 });
 
 test("exibe repositório sem exigir aplicação", () => {

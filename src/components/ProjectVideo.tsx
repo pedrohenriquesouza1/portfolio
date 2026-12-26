@@ -3,11 +3,12 @@ import { internal } from "../locales/pt-BR";
 
 interface VideoProps {
   src: string;
+  aspectRatio?: string;
   poster: string;
   alt: string;
 }
 
-export function ProjectVideo({ src, poster, alt }: VideoProps) {
+export function ProjectVideo({ src, poster, alt, aspectRatio = "16 / 9" }: VideoProps) {
   const video = useRef<HTMLVideoElement>(null);
   const manualOnly = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -61,7 +62,8 @@ export function ProjectVideo({ src, poster, alt }: VideoProps) {
     <div className="text-center">
       <video
         ref={video}
-        className="aspect-video w-full rounded-xl bg-black object-contain"
+        style={{ aspectRatio }}
+        className="w-full rounded-xl bg-black object-contain"
         src={src}
         poster={poster}
         preload="none"

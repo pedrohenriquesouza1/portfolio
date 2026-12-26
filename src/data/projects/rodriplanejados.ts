@@ -4,7 +4,11 @@ export const rodriPlanejados = {
   slug: "rodriplanejados",
   year: 2026,
   technologies: ["React", "Tailwind CSS", "Vite", "TypeScript"],
-  demo: { description: "Percorrer os ambientes e abrir a galeria." },
+  demo: {
+    video: "/images/projects/rodriplanejados/rodriplanejados-demo.mp4",
+    aspectRatio: "1152 / 792",
+    description: "Percorrer os ambientes e abrir a galeria.",
+  },
   site: "https://rodriplanejados.vercel.app/",
   title: "RodriPlanejados",
   summary:

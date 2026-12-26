@@ -19,7 +19,6 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
   const { title, summary, year, cover, alt, technologies, demo, site, repository } = project;
   const { description, story, result } = readProject(project);
   const gif = "gif" in demo ? demo.gif : undefined;
-  const video = "video" in demo ? demo.video : undefined;
 
   return (
     <article className="project-page">
@@ -37,8 +36,14 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
           {internal.demo}
         </h2>
         <figure>
-          {video ? (
-            <ProjectVideo key={video} src={video} poster={cover} alt={alt} />
+          {"video" in demo ? (
+            <ProjectVideo
+              key={demo.video}
+              src={demo.video}
+              aspectRatio={demo.aspectRatio}
+              poster={cover}
+              alt={alt}
+            />
           ) : (
             <picture>
               {gif && gif !== failedGif && (

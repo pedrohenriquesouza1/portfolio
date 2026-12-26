@@ -5,6 +5,7 @@ export const organizador = {
   year: 2026,
   technologies: ["TypeScript", "Node.js", "Inquirer", "Chalk", "Jest"],
   demo: {
+    aspectRatio: "800 / 458",
     video: "/images/projects/organizador-cli/organizador-cli-demo.mp4",
   },
   title: "Organizador de documentos via CLI",

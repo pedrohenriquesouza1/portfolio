@@ -265,12 +265,10 @@ test("cada card abre seu projeto pela capa ou pelo título", async ({ page }) =>
     await expect(page).toHaveURL(`/projetos/${slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
     await expect(page.getByRole("heading", { name: "Resultado", exact: true })).toBeVisible();
-    if (slug === "organizador-cli") {
-      await expect(page.locator("video")).toHaveAttribute(
-        "src",
-        "/images/projects/organizador-cli/organizador-cli-demo.mp4",
-      );
-    }
+    await expect(page.locator("video")).toHaveAttribute(
+      "src",
+      `/images/projects/${slug}/${slug}-demo.mp4`,
+    );
     await page.goBack();
     await expect(page).toHaveURL("/");
   }
