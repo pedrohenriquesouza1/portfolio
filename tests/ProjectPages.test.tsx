@@ -53,6 +53,24 @@ test("exige um marcador isolado após o desenvolvimento, independentemente do id
   expect(() => parse("# Título\n" + start + marker + end)).toThrow(/título/);
 });
 
+test("seções extras permanecem no relato e no resultado, com e sem demonstração no Markdown", () => {
+  const story = "## A\nUm\n\n## B\nDois\n\n## Extra\nTrês";
+  const result = "## C\nQuatro\n\n## D\nCinco";
+  const text = story + "\n\n<!-- tecnologias -->\n\n" + result;
+  const project = projects[0];
+  expect(readProject(project, text)).toEqual({
+    story,
+    result,
+    description: project.demo.description,
+  });
+  const intro = "<!-- demo -->\n## Preview\nExample\n\n";
+  expect(readProject(project, intro + text)).toEqual({ story, result, description: "Example" });
+  expect(() => readProject(project, intro + intro + text)).toThrow(/marcador/);
+  expect(() => readProject(project, text.replace("## B\nDois", "## B"))).toThrow(/seções/);
+  expect(() => readProject(project, text.replace(result, "Sem seção"))).toThrow(/seções/);
+  expect(() => readProject({ ...project, demo: { description: "" } }, text)).toThrow(/descrição/);
+});
+
 function expectAccess({ site, repository }: Project) {
   const section = screen.queryByRole("region", { name: "Acesso" });
   if (!site && !repository) expect(section).toBeNull();
@@ -82,14 +100,15 @@ test.each(projects)(
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(project.title);
     expect(screen.getByText(String(project.year), { selector: "time" })).toBeTruthy();
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(headings).toEqual([
+    const required = [
       "Demonstração",
       "Contexto",
       "Desenvolvimento",
       "Tecnologias",
       "Resultado",
       ...(project.site || project.repository ? ["Acesso"] : []),
-    ]);
+    ];
+    expect(headings.filter((heading) => required.includes(heading))).toEqual(required);
     expect(
       within(screen.getByRole("region", { name: "Tecnologias" }))
         .getAllByRole("listitem")
