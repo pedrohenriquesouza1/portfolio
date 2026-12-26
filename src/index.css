@@ -1,4 +1,15 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: Manrope, system-ui, sans-serif;
+  --container-site: var(--container-70rem);
+  --color-canvas: var(--color-page);
+  --color-title: var(--color-heading);
+  --color-copy: var(--color-body);
+  --color-action: var(--color-link);
+  --color-rule: var(--color-divider);
+  --text-display: var(--text-hero);
+}
 
 :root {
   --container-70rem: 70rem;
@@ -15,17 +26,6 @@
   src: url("/fonts/manrope-latin.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
-}
-
-@theme inline {
-  --font-sans: Manrope, system-ui, sans-serif;
-  --container-site: var(--container-70rem);
-  --color-canvas: var(--color-page);
-  --color-title: var(--color-heading);
-  --color-copy: var(--color-body);
-  --color-action: var(--color-link);
-  --color-rule: var(--color-divider);
-  --text-display: var(--text-hero);
 }
 
 @layer base {
@@ -100,7 +100,7 @@
 
 @layer components {
   .cta {
-    @apply inline-flex min-h-[3.25rem] w-full items-center justify-center gap-4 rounded-lg bg-title px-6 py-3 text-[0.9375rem] font-medium text-canvas hover:bg-action sm:w-auto md:text-base;
+    @apply inline-flex min-h-13 w-full items-center justify-center gap-4 rounded-lg bg-title px-6 py-3 text-[0.9375rem] font-medium text-canvas hover:bg-action sm:w-auto md:text-base;
   }
 }
 

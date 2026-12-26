@@ -24,7 +24,7 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
     <article className="py-16 md:py-24">
       <title>{`${title} · ${name}`}</title>
       <meta name="description" content={summary} />
-      <header className="mx-auto max-w-[44rem]">
+      <header className="mx-auto max-w-176">
         <time className="text-sm text-action" dateTime={String(year)}>
           {year}
         </time>
@@ -32,7 +32,7 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
         <p className="mt-6 text-[1.0625rem] md:text-xl">{summary}</p>
       </header>
       <section aria-labelledby="demo-title" className="my-14 md:my-20">
-        <h2 id="demo-title" className="mx-auto mb-7 max-w-[44rem]">
+        <h2 id="demo-title" className="mx-auto mb-7 max-w-176">
           {internal.demo}
         </h2>
         <figure>
@@ -60,7 +60,7 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
       <ArticleText text={story} />
       <section
         aria-labelledby="project-tech"
-        className="mx-auto my-14 max-w-[44rem] border-y border-rule py-10"
+        className="mx-auto my-14 max-w-176 border-y border-rule py-10"
       >
         <h2 id="project-tech">{home.technologies}</h2>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-action">
@@ -71,7 +71,7 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
       </section>
       <ArticleText text={result} />
       {(site || repository) && (
-        <section aria-labelledby="project-access" className="mx-auto mt-14 max-w-[44rem]">
+        <section aria-labelledby="project-access" className="mx-auto mt-14 max-w-176">
           <h2 id="project-access">{internal.access}</h2>
           <div className="mt-6 flex flex-wrap items-center gap-6">
             {site && (

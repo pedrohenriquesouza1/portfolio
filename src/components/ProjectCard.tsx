@@ -8,7 +8,7 @@ export function ProjectCard({ project, featured }: { project: ProjectPreview; fe
       <Link className="block" to={`/projetos/${project.slug}`}>
         <div className="group">
           <div
-            className={`grid place-items-center overflow-hidden rounded-xl ${featured ? "aspect-[20/11] bg-[#34322f]" : "aspect-[99/70] bg-[#2e3237] [article:last-child_&]:bg-[#27292c]"}`}
+            className={`grid place-items-center overflow-hidden rounded-xl ${featured ? "aspect-20/11 bg-[#34322f]" : "aspect-99/70 bg-[#2e3237] [article:last-child_&]:bg-[#27292c]"}`}
           >
             <img
               src={project.cover}
@@ -27,7 +27,7 @@ export function ProjectCard({ project, featured }: { project: ProjectPreview; fe
           </h3>
         </div>
       </Link>
-      <p className="mt-2 max-w-[46rem] md:mt-3 md:text-[1.0625rem]">{project.summary}</p>
+      <p className="mt-2 max-w-184 md:mt-3 md:text-[1.0625rem]">{project.summary}</p>
     </article>
   );
 }
