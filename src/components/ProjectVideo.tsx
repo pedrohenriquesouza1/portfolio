@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { internal } from "../locales/pt-BR";
+
+// A hidratação é a única transição. Não há eventos para assinar.
+const subscribe = () => () => {};
 
 interface VideoProps {
   src: string;
@@ -9,6 +12,11 @@ interface VideoProps {
 }
 
 export function ProjectVideo({ src, poster, alt, aspectRatio = "16 / 9" }: VideoProps) {
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const video = useRef<HTMLVideoElement>(null);
   const manualOnly = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -62,6 +70,7 @@ export function ProjectVideo({ src, poster, alt, aspectRatio = "16 / 9" }: Video
     <div className="text-center">
       <video
         ref={video}
+        controls={!hydrated}
         style={{ aspectRatio }}
         className="w-full rounded-xl bg-black object-contain"
         src={src}
@@ -76,6 +85,7 @@ export function ProjectVideo({ src, poster, alt, aspectRatio = "16 / 9" }: Video
         onError={() => setFailed(true)}
       />
       <button
+        hidden={!hydrated}
         type="button"
         className="mt-4 min-h-11 rounded-lg border border-rule px-5 text-action hover:text-title"
         onClick={() => {

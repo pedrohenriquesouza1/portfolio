@@ -7,7 +7,11 @@ import { home, internal, navigation } from "../../src/locales/pt-BR";
 const routes = [
   { path: "/", title: home.title },
   { path: "/sobre", title: "Sobre Mim" },
-  ...projects.map(({ slug, title }) => ({ path: `/projetos/${slug}`, title })),
+  ...projects.map(({ slug, title, demo }) => ({
+    path: `/projetos/${slug}`,
+    title,
+    video: "video" in demo,
+  })),
 ];
 
 async function ready(page: Page) {
@@ -17,7 +21,8 @@ async function ready(page: Page) {
 for (const javaScriptEnabled of [false, true]) {
   test.describe(javaScriptEnabled ? "Com JavaScript" : "Sem JavaScript", () => {
     test.use({ javaScriptEnabled });
-    for (const { path, title } of routes) {
+    for (const route of routes) {
+      const { path, title } = route;
       test(`entrada direta e recarga de ${path}`, async ({ page }) => {
         const errors: string[] = [];
         page.on("pageerror", (error) => errors.push(error.message));
@@ -36,6 +41,24 @@ for (const javaScriptEnabled of [false, true]) {
               () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
             ),
           ).toBe(true);
+        }
+        if ("video" in route && route.video) {
+          const video = page.locator("video");
+          await expect(video).toHaveJSProperty("controls", !javaScriptEnabled);
+          await expect(video).toHaveAttribute("preload", "none");
+          const button = page.locator("figure button");
+          if (javaScriptEnabled) {
+            await expect(button).toBeVisible();
+          } else {
+            await expect(button).toBeHidden();
+            await expect(video).toHaveJSProperty("paused", true);
+            await video.press("Space");
+            await expect
+              .poll(() => video.evaluate((el) => (el as HTMLVideoElement).currentTime))
+              .toBeGreaterThan(0);
+            await video.press("Space");
+            await expect(video).toHaveJSProperty("paused", true);
+          }
         }
         expect(errors).toEqual([]);
       });
