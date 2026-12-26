@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { projects } from "../../src/data/projects";
+import { gerenciador } from "../../src/data/projects/gerenciador";
+import { rodriPlanejados } from "../../src/data/projects/rodriplanejados";
 import { home, internal, navigation } from "../../src/locales/pt-BR";
 
 const routes = [
@@ -72,25 +74,37 @@ test("rotas inválidas no cliente usam a mesma página de erro", async ({ page }
   }
 });
 
-for (const [index, route] of routes.slice(1).entries()) {
-  test(`foco na entrada de ${route.path} e no retorno pelo Header`, async ({ page }) => {
+async function expectHeaderReturn(page: Page, id: string) {
+  const mobile = page.viewportSize()?.width === 390;
+  if (mobile) await page.getByRole("button", { name: navigation.open }).click();
+  const link = page.locator(`#navigation a[href="/#${id}"]`);
+  if (mobile) await link.click();
+  else await link.press("Enter");
+  await expect(page).toHaveURL("/#" + id);
+  const section = page.locator("#" + id);
+  await expect(section).toBeFocused();
+  await expect(section).toHaveCSS("outline-style", "none");
+  await expect(section.getByRole("heading", { level: 2 })).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Tab");
+  await expect(page.locator("main :focus-visible")).toHaveCSS("outline-style", "solid");
+}
+
+for (const route of routes.slice(1)) {
+  test(`foco na entrada de ${route.path}`, async ({ page }) => {
     await page.goto("/");
     await ready(page);
     await page.locator(`main a[href="${route.path}"]`).press("Enter");
     await expect(page.getByRole("main")).toBeFocused();
     await expect(page.locator("h1")).toHaveText(route.title);
-    if (page.viewportSize()?.width === 390)
-      await page.getByRole("button", { name: navigation.open }).click();
-    const { id } = navigation.links[index]!;
-    const link = page.locator(`#navigation a[href="/#${id}"]`);
-    if (index % 2 === 0) await link.click();
-    else await link.press("Enter");
-    const section = page.locator("#" + id);
-    await expect(section).toBeFocused();
-    await expect(section).toHaveCSS("outline-style", "none");
-    await expect(section.getByRole("heading", { level: 2 })).toBeInViewport({ ratio: 1 });
-    await page.keyboard.press("Tab");
-    await expect(page.locator("main :focus-visible")).toHaveCSS("outline-style", "solid");
+    await expectHeaderReturn(page, "projetos");
+  });
+}
+
+for (const { id } of navigation.links.filter((link) => link.id !== "projetos")) {
+  test(`retorna do Sobre pelo Header para #${id}`, async ({ page }) => {
+    await page.goto("/sobre");
+    await ready(page);
+    await expectHeaderReturn(page, id);
   });
 }
 
@@ -114,7 +128,7 @@ test("percorre os projetos na ordem editorial e volta à seção", async ({ page
 
 test("vídeo respeita a redução de movimento e a pausa manual", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/projetos/" + projects[0].slug);
+  await page.goto("/projetos/" + rodriPlanejados.slug);
   await ready(page);
   const video = page.locator("video");
   await video.scrollIntoViewIfNeeded();
@@ -129,7 +143,7 @@ test("vídeo respeita a redução de movimento e a pausa manual", async ({ page 
 });
 
 test("falha do vídeo preserva capa, legenda e conteúdo", async ({ page }) => {
-  const project = projects[1];
+  const project = gerenciador;
   await page.route("**/*.mp4", (route) => route.abort());
   await page.goto("/projetos/" + project.slug);
   await ready(page);

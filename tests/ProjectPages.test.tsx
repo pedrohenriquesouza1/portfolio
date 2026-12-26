@@ -53,56 +53,79 @@ test("exige um marcador isolado após o desenvolvimento, independentemente do id
   expect(() => parse("# Título\n" + start + marker + end)).toThrow(/título/);
 });
 
-test.each(projects)("renderiza $slug em ordem editorial com dados do catálogo", (project) => {
-  const page = (
-    <MemoryRouter>
-      <ProjectPage project={project} />
-    </MemoryRouter>
-  );
-  expect(renderToStaticMarkup(page)).toContain(project.summary);
-  render(page);
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(project.title);
-  expect(screen.getByText("2026")).toBeTruthy();
-  const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-  expect(headings).toEqual([
-    "Demonstração",
-    "Contexto",
-    "Desenvolvimento",
-    "Tecnologias",
-    "Resultado",
-    ...("site" in project ? ["Acesso"] : []),
-  ]);
-  expect(
-    within(screen.getByRole("region", { name: "Tecnologias" }))
-      .getAllByRole("listitem")
-      .map((li) => li.textContent),
-  ).toEqual(project.technologies);
-  expect(screen.queryByRole("link", { name: "Ver código" })).toBeNull();
-  if ("site" in project)
-    expect(screen.getByRole("link", { name: "Ver projeto" }).getAttribute("href")).toBe(
-      project.site,
-    );
-  const videos = document.querySelectorAll("video");
-  expect(videos).toHaveLength(1);
-  expect(videos[0]?.getAttribute("src")).toBe(project.demo.video);
-  const caption = document.getElementById("demo-description");
-  expect(caption?.textContent).toContain(
-    "description" in project.demo ? project.demo.description : "No terminal, informo o caminho",
-  );
-  fireEvent.error(videos[0]!);
-  expect(screen.getByRole("img").getAttribute("src")).toBe(project.cover);
-});
+function expectAccess({ site, repository }: Project) {
+  const section = screen.queryByRole("region", { name: "Acesso" });
+  if (!site && !repository) expect(section).toBeNull();
+  else expect(section).toBeTruthy();
+  for (const [name, url] of [
+    ["Ver projeto", site],
+    ["Ver código", repository],
+  ] as const) {
+    const link = screen.queryByRole("link", { name });
+    if (url) {
+      expect(link?.getAttribute("href")).toBe(url);
+      expect(section?.contains(link)).toBe(true);
+    } else expect(link).toBeNull();
+  }
+}
 
-test("exibe repositório sem exigir aplicação", () => {
+test.each(projects)(
+  "renderiza $slug em ordem editorial com dados do catálogo",
+  (project: Project) => {
+    const page = (
+      <MemoryRouter>
+        <ProjectPage project={project} />
+      </MemoryRouter>
+    );
+    expect(renderToStaticMarkup(page)).toContain(project.summary);
+    render(page);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(project.title);
+    expect(screen.getByText(String(project.year), { selector: "time" })).toBeTruthy();
+    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(headings).toEqual([
+      "Demonstração",
+      "Contexto",
+      "Desenvolvimento",
+      "Tecnologias",
+      "Resultado",
+      ...(project.site || project.repository ? ["Acesso"] : []),
+    ]);
+    expect(
+      within(screen.getByRole("region", { name: "Tecnologias" }))
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual(project.technologies);
+    expectAccess(project);
+    const caption = document.getElementById("demo-description");
+    if (project.slug === "organizador-cli")
+      expect(caption?.textContent).toContain("No terminal, informo o caminho");
+    else expect(caption?.textContent).toContain(readProject(project).description);
+    const videos = document.querySelectorAll("video");
+    if ("video" in project.demo) {
+      expect(videos).toHaveLength(1);
+      expect(videos[0]?.getAttribute("src")).toBe(project.demo.video);
+      fireEvent.error(videos[0]!);
+    } else expect(videos).toHaveLength(0);
+    expect(screen.getByRole("img").getAttribute("src")).toBe(project.cover);
+  },
+);
+
+const site = "https://example.org/app";
+const repository = "https://example.org/code";
+test.each([
+  { site, repository },
+  { site, repository: undefined },
+  { site: undefined, repository },
+  { site: undefined, repository: undefined },
+] as const)("valida ano e acesso com site $site e repositório $repository", (links) => {
+  const project = { ...projects[0], year: 2024, ...links };
   render(
     <MemoryRouter>
-      <ProjectPage project={{ ...projects[1], repository: "https://example.org/code" }} />
+      <ProjectPage project={project} />
     </MemoryRouter>,
   );
-  expect(screen.getByRole("link", { name: "Ver código" }).getAttribute("href")).toBe(
-    "https://example.org/code",
-  );
-  expect(screen.queryByRole("link", { name: "Ver projeto" })).toBeNull();
+  expect(screen.getByText("2024", { selector: "time" }).getAttribute("datetime")).toBe("2024");
+  expectAccess(project);
 });
 
 test("Sobre conserva o título único e aponta para os dois projetos citados", () => {
