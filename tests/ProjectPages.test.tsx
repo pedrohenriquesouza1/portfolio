@@ -105,25 +105,33 @@ test("exibe repositório sem exigir aplicação", () => {
   expect(screen.queryByRole("link", { name: "Ver projeto" })).toBeNull();
 });
 
-test("Sobre conserva o título único e as referências sem ativar rotas", () => {
-  render(<AboutPage />);
+test("Sobre conserva o título único e aponta para os dois projetos citados", () => {
+  render(
+    <MemoryRouter>
+      <AboutPage />
+    </MemoryRouter>,
+  );
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sobre Mim");
-  expect(screen.getByText(/Gerenciador de Pedidos/)).toBeTruthy();
-  expect(screen.getByText(/Ferramenta de Linha de Comando/)).toBeTruthy();
-  expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.getByRole("link", { name: "Gerenciador de Pedidos" }).getAttribute("href")).toBe(
+    "/projetos/gerenciador",
+  );
+  expect(
+    screen.getByRole("link", { name: "Ferramenta de Linha de Comando" }).getAttribute("href"),
+  ).toBe("/projetos/organizador-cli");
 });
 
 test("ignora HTML bruto e mantém listas e links externos seguros", () => {
   const { container } = render(
     <ArticleText
       text={
-        "<script>invalid()</script>\n\n- [Site](https://example.org)\n- [Inseguro](javascript:alert)"
+        "<script>invalid()</script>\n\n- [Site](https://example.org)\n- [Inseguro](javascript:alert)\n\n[Inválido](/projetos/ausente) [Externo](//example.org)"
       }
     />,
   );
   expect(container.querySelector("script")).toBeNull();
   expect(screen.getAllByRole("listitem")).toHaveLength(2);
   expect(screen.getByRole("link").textContent).toBe("Site");
+  expect(screen.getByRole("link").getAttribute("href")).toBe("https://example.org");
 });
 
 test("estado de erro independente do registro de rotas", () => {

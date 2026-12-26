@@ -2,8 +2,6 @@
 
 No terminal, informo o caminho do arquivo e o diretório da pesquisa. A CLI apresenta as opções Materno e Paterno e confirma a movimentação do arquivo após a escolha.
 
-<video controls src="../../../../public/images/projects/organizador-cli/organizador-cli-demo.mp4" title="Title"></video>
-
 ## Contexto
 
 Enquanto pesquisava minha árvore genealógica, eu baixava certidões, registros de batismo, documentos de terras e outros arquivos. A cada documento novo, eu precisava sair da pesquisa, localizar o arquivo na pasta Downloads e movê-lo para a pasta do ramo correspondente.

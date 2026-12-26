@@ -1,4 +1,8 @@
 import Markdown from "react-markdown";
+import { Link } from "react-router";
+import { projects } from "../data/projects";
+
+const linkStyle = "text-action underline underline-offset-4 hover:text-title";
 
 export function ArticleText({ text, mediaLink }: { text: string; mediaLink?: string }) {
   return (
@@ -7,14 +11,23 @@ export function ArticleText({ text, mediaLink }: { text: string; mediaLink?: str
         skipHtml
         components={{
           h1: ({ children }) => <h1 className="mb-10 text-display">{children}</h1>,
-          a: ({ href, children }) =>
-            href && (href === mediaLink || href.startsWith("https://")) ? (
-              <a href={href} className="text-action underline underline-offset-4 hover:text-title">
-                {children}
-              </a>
-            ) : (
-              <>{children}</>
-            ),
+          a: ({ href, children }) => {
+            if (href && projects.some(({ slug }) => href === `/projetos/${slug}`)) {
+              return (
+                <Link to={href} className={linkStyle}>
+                  {children}
+                </Link>
+              );
+            }
+            if (href && (href === mediaLink || href.startsWith("https://"))) {
+              return (
+                <a href={href} className={linkStyle}>
+                  {children}
+                </a>
+              );
+            }
+            return <>{children}</>;
+          },
         }}
       >
         {text}

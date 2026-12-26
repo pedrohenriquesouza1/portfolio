@@ -139,3 +139,21 @@ test("falha do vídeo preserva capa, legenda e conteúdo", async ({ page }) => {
   await expect(page.locator("figcaption")).toHaveText(project.demo.description);
   await expect(page.locator("h1")).toHaveText(project.title);
 });
+
+test("links do Sobre abrem os projetos por teclado e permitem voltar", async ({ page }) => {
+  await page.goto("/sobre");
+  await ready(page);
+  for (const [name, slug, title] of [
+    ["Gerenciador de Pedidos", "gerenciador", "Gerenciador de pedidos e recibos"],
+    ["Ferramenta de Linha de Comando", "organizador-cli", "Organizador de documentos via CLI"],
+  ] as const) {
+    await page.getByRole("link", { name }).press("Enter");
+    await expect(page).toHaveURL("/projetos/" + slug);
+    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.getByRole("main")).toBeFocused();
+    await page.goBack();
+    await expect(page).toHaveURL("/sobre");
+    await expect(page.locator("h1")).toHaveText("Sobre Mim");
+    await expect(page.getByRole("main")).toBeFocused();
+  }
+});
