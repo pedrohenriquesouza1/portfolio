@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
+import { MemoryRouter } from "react-router";
 import { ArticleText } from "../src/components/ArticleText";
 import { projects } from "../src/data/projects";
 import { readProject } from "../src/data/projectContent";
@@ -53,7 +54,11 @@ test("exige um marcador isolado após o desenvolvimento, independentemente do id
 });
 
 test.each(projects)("renderiza $slug em ordem editorial com dados do catálogo", (project) => {
-  const page = <ProjectPage project={project} />;
+  const page = (
+    <MemoryRouter>
+      <ProjectPage project={project} />
+    </MemoryRouter>
+  );
   expect(renderToStaticMarkup(page)).toContain(project.summary);
   render(page);
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(project.title);
@@ -89,7 +94,11 @@ test.each(projects)("renderiza $slug em ordem editorial com dados do catálogo",
 });
 
 test("exibe repositório sem exigir aplicação", () => {
-  render(<ProjectPage project={{ ...projects[1], repository: "https://example.org/code" }} />);
+  render(
+    <MemoryRouter>
+      <ProjectPage project={{ ...projects[1], repository: "https://example.org/code" }} />
+    </MemoryRouter>,
+  );
   expect(screen.getByRole("link", { name: "Ver código" }).getAttribute("href")).toBe(
     "https://example.org/code",
   );

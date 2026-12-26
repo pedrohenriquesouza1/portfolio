@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
+import { MemoryRouter } from "react-router";
 import { projects } from "../src/data/projects";
 import ProjectPage from "../src/pages/ProjectPage";
 
@@ -36,12 +37,14 @@ function setup(reduced = false) {
     },
   );
   const { container } = render(
-    <ProjectPage
-      project={{
-        ...projects[1],
-        demo: { description: "Descrição de teste", video: "/videos/teste.mp4" },
-      }}
-    />,
+    <MemoryRouter>
+      <ProjectPage
+        project={{
+          ...projects[1],
+          demo: { description: "Descrição de teste", video: "/videos/teste.mp4" },
+        }}
+      />
+    </MemoryRouter>,
   );
   const video = container.querySelector("video")!;
   const visible = (isIntersecting: boolean) =>

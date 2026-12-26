@@ -4,4 +4,5 @@ export default [
   index("pages/HomePage.tsx"),
   route("sobre", "pages/AboutPage.tsx"),
   route("projetos/:slug", "pages/ProjectPage.tsx"),
+  route("*", "pages/NotFoundPage.tsx"),
 ] satisfies RouteConfig;

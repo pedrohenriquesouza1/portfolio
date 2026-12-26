@@ -7,6 +7,9 @@ export default function NotFoundPage() {
       <meta name="robots" content="noindex" />
       <p className="mb-4">404</p>
       <h1 className="text-display">{internal.missing}</h1>
+      <a href="/" className="cta mt-8">
+        {internal.backHome}
+      </a>
     </section>
   );
 }

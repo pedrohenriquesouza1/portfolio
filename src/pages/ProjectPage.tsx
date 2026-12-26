@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { ArticleText } from "../components/ArticleText";
 import { ProjectVideo } from "../components/ProjectVideo";
 import { readProject } from "../data/projectContent";
@@ -16,6 +16,8 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
     providedProject ?? projects.find((item) => item.slug === slug);
   if (!project) return <NotFoundPage />;
 
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const next = index >= 0 ? projects[index + 1] : undefined;
   const { title, summary, year, cover, alt, technologies, demo, site, repository } = project;
   const { description, story, result } = readProject(project);
   const gif = "gif" in demo ? demo.gif : undefined;
@@ -111,6 +113,21 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
           </div>
         </section>
       )}
+      <nav
+        aria-label={internal.projectNavigation}
+        className="mt-16 flex flex-wrap justify-between gap-5 border-t border-rule pt-8 text-action"
+      >
+        <a href="/#projetos" className="py-3 hover:text-title">
+          <span aria-hidden="true">← </span>
+          {internal.backProjects}
+        </a>
+        {next && (
+          <Link to={`/projetos/${next.slug}`} className="py-3 hover:text-title">
+            {internal.nextProject}
+            <span aria-hidden="true"> →</span>
+          </Link>
+        )}
+      </nav>
     </article>
   );
 }

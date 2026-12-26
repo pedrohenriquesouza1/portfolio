@@ -46,5 +46,9 @@ export const internal = {
   unavailable: "Não foi possível carregar o vídeo.",
   play: "Reproduzir demonstração",
   pause: "Pausar demonstração",
+  backHome: "Voltar ao início",
+  backProjects: "Voltar aos projetos",
+  nextProject: "Próximo projeto",
+  projectNavigation: "Navegação entre projetos",
   missing: "Página não encontrada",
 };

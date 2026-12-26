@@ -64,6 +64,10 @@
     outline-offset: 5px;
   }
 
+  section[tabindex="-1"]:target:focus-visible {
+    outline: none;
+  }
+
   [id] {
     scroll-margin-top: 1.25rem;
   }
