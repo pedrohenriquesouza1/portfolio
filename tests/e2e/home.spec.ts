@@ -242,3 +242,36 @@ test("preserva títulos, setas e acesso aos canais em janelas menores", async ({
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 });
+
+test("cada card abre seu projeto pela capa ou pelo título", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#projetos article");
+  const projects = [
+    ["rodriplanejados", "RodriPlanejados"],
+    ["gerenciador", "Gerenciador de pedidos e recibos"],
+    ["organizador-cli", "Organizador de documentos via CLI"],
+  ] as const;
+  await expect(cards).toHaveCount(projects.length);
+  for (const [slug, title] of projects) {
+    await page.waitForFunction(() => history.scrollRestoration === "manual");
+    const card = cards.filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+    const link = card.getByRole("link");
+    await expect(link).toHaveAttribute("href", `/projetos/${slug}`);
+    if (page.viewportSize()?.width === 390) {
+      await link.getByRole("heading").click();
+    } else {
+      await link.getByRole("img").click();
+    }
+    await expect(page).toHaveURL(`/projetos/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page.getByRole("heading", { name: "Resultado", exact: true })).toBeVisible();
+    if (slug === "organizador-cli") {
+      await expect(page.locator("video")).toHaveAttribute(
+        "src",
+        "/images/projects/organizador-cli/organizador-cli-demo.mp4",
+      );
+    }
+    await page.goBack();
+    await expect(page).toHaveURL("/");
+  }
+});

@@ -1,7 +1,13 @@
 import { studying, technologies } from "../data/technologies";
 import { home } from "../locales/pt-BR";
 
-function TechnologyList({ items, className }: { items: typeof technologies; className: string }) {
+function TechnologyList({
+  items,
+  className,
+}: {
+  items: readonly { name: string; icon: string; monochrome?: boolean }[];
+  className: string;
+}) {
   return (
     <ul className={`grid gap-y-7 text-center text-[0.8125rem] md:text-base ${className}`}>
       {items.map(({ name, icon, monochrome }) => (
@@ -12,7 +18,7 @@ function TechnologyList({ items, className }: { items: typeof technologies; clas
             width={42}
             height={42}
             loading="lazy"
-            className={`size-[2.125rem] transition-transform duration-200 group-hover:-translate-y-[3px] md:size-[2.625rem] ${monochrome ? "brightness-0 invert-90" : ""}`}
+            className={`size-8.5 transition-transform duration-200 group-hover:-translate-y-0.75 md:size-10.5 ${monochrome ? "brightness-0 invert-90" : ""}`}
           />
           {name}
         </li>

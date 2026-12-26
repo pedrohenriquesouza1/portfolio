@@ -21,7 +21,7 @@ Usar src como diretório da aplicação no Framework Mode, configurando appDirec
 | src/data/projects/ | Metadados por projeto, índice ordenado e identificadores usados na geração de caminhos |
 | src/data/ | Dados do site, destinos verificados e catálogo de tecnologias |
 | src/types/ | Contratos compartilhados de projeto e tecnologia |
-| src/content/pt-BR/ | about.md e projects/ com um Markdown por slug |
+| src/data/aboutMe.md e src/data/projects/content/ | Relato pessoal e um Markdown por slug em português |
 | src/locales/pt-BR.ts | Textos de interface e rótulos localizados |
 | src/index.css | Fontes, tema, estilos globais e movimento reduzido |
 | public/ | favicon.svg, imagens em images/projects por slug, vídeos e ícones locais |
@@ -33,9 +33,9 @@ Manter estado local para menu, diálogo e reprodução. Componentizar comportame
 
 1. Definir Project em src/types/project.ts. Exigir slug único, título, resumo, ano confirmado, capa, descrição da mídia, demonstração e identificadores de tecnologias. Permitir links independentes e opcionais para aplicação e repositório. Validar identificadores contra o catálogo e verificar a existência de arquivos locais.
 2. Criar um registro TypeScript por projeto em src/data/projects e reuni-los no index.ts, em ordem editorial. O primeiro registro alimenta o destaque. A mesma origem determina os cards, a ordem de navegação e as URLs específicas do build.
-3. Associar cada slug ao respectivo Markdown em src/content/pt-BR/projects. Usar importação Vite com ?raw e react-markdown. Separar o índice leve dos imports de conteúdo e de APIs do navegador. A configuração do build deve poder ler os slugs sem executar transformação de Markdown ou importar componentes.
+3. Associar cada slug ao respectivo Markdown em src/data/projects/content. Usar importação Vite com ?raw e react-markdown. Separar o índice leve dos imports de conteúdo e de APIs do navegador. A configuração do build deve poder ler os slugs sem executar transformação de Markdown ou importar componentes.
 4. Manter contexto, desenvolvimento e resultado separados por títulos estruturados. Renderizar a lista de tecnologias entre desenvolvimento e resultado segundo [produto.md](produto.md). Para manter um arquivo por projeto, usar um marcador editorial explícito em linha própria, por exemplo `<!-- tecnologias -->`, e verificar sua posição e unicidade. Essa convenção é uma sugestão de implementação. Não depender da ortografia de títulos traduzidos. Não habilitar HTML bruto.
-5. Usar Markdown também no Sobre. Mapear parágrafos, títulos, listas e links para o sistema visual. Um h1 por página. Não repetir o título da rota no Markdown. Renderizar somente textos aprovados. Manter links comuns e identificadores separados da redação localizável. Não instalar biblioteca de tradução nem exibir seletor na estreia.
+5. Usar o título inicial de src/data/aboutMe.md como único h1 do Sobre. Nos projetos, obter o h1 do catálogo e iniciar o Markdown em h2. Mapear parágrafos, títulos, listas e links para o sistema visual. Renderizar somente textos aprovados. Manter links comuns e identificadores separados da redação localizável. Não instalar biblioteca de tradução nem exibir seletor na estreia.
 6. Ao incluir um projeto, conferir índice, imagem, vídeo, Markdown, metadados e rota gerada. O fluxo deve funcionar sem editar ProjectCard ou ProjectPage. Detectar slugs repetidos e referências ausentes antes da publicação.
 
 ## Navegação, pré-renderização e busca
@@ -52,6 +52,8 @@ Manter estado local para menu, diálogo e reprodução. Componentizar comportame
 Manrope local, SVGs de marcas, capturas WebP e vídeos MP4 sem áudio. Preferir H.264 para compatibilidade. Redimensionar derivados mantendo originais. Declarar dimensões ou proporção antes do download. Carregar mídia abaixo da dobra sob demanda. A Home deve exibir as capas sem baixar os três vídeos. Separar JavaScript por rota.
 
 Na página individual, mostrar poster e disponibilizar reprodução manual. Reproduzir em loop quando o vídeo estiver visível e o navegador permitir. Pausar ao sair da área visível. Conservar a pausa solicitada pelo usuário ao retornar. Em bloqueio de autoplay ou movimento reduzido, aguardar ação explícita. Oferecer texto equivalente ao fluxo. Validar os controles no teclado e em tela sensível ao toque.
+
+A demonstração do Organizador de documentos via CLI usa o MP4 local indicado pelo catálogo e a descrição do Markdown. O componente de vídeo controla a reprodução. Usar a capa estática no card da Home.
 
 ## Mapas da arquitetura
 

@@ -8,8 +8,19 @@ export const technologies = [
   { name: "Git", icon: "git" },
   { name: "GitHub", icon: "github", monochrome: true },
   { name: "Vite", icon: "vitejs" },
-];
+] as const;
 export const studying = [
   { name: "Node.js", icon: "nodejs" },
   { name: "Express", icon: "express", monochrome: true },
-];
+] as const;
+
+export const projectTechnologies = [
+  ...technologies.map(({ name }) => name),
+  ...studying.map(({ name }) => name),
+  "localStorage",
+  "jsPDF",
+  "jsPDF-AutoTable",
+  "Inquirer",
+  "Chalk",
+  "Jest",
+] as const;

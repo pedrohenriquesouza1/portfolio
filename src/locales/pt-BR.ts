@@ -37,3 +37,14 @@ export const navigation = {
     { id: "contato", label: "Contato" },
   ],
 };
+
+export const internal = {
+  demo: "Demonstração",
+  access: "Acesso",
+  site: "Ver projeto",
+  repository: "Ver código",
+  unavailable: "Não foi possível carregar o vídeo.",
+  play: "Reproduzir demonstração",
+  pause: "Pausar demonstração",
+  missing: "Página não encontrada",
+};
