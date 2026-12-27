@@ -10,8 +10,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* Evita a busca automática de /favicon.ico até a aprovação do SVG. */}
-        <link rel="icon" href="data:," />
+        <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
         <Meta />
         <Links />
       </head>
