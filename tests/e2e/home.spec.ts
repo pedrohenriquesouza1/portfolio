@@ -1,6 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
+import { projects } from "../../src/data/projects";
+import { technologies, studying } from "../../src/data/technologies";
 
 const title = "Desenvolvedor de sites e ferramentas web.";
+
+async function expectNoHorizontalOverflow(page: Page) {
+  const { scrollWidth, clientWidth } = await page.locator("html").evaluate((root) => ({
+    scrollWidth: root.scrollWidth,
+    clientWidth: root.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+}
 
 async function checkHome(page: Page) {
   const response = await page.goto("/");
@@ -24,10 +34,28 @@ async function checkHome(page: Page) {
   }
   if (width === 390) {
     await expect(heading).toHaveCSS("font-size", "38px");
-    await expect(heading).toHaveCSS("width", "350px");
+    const sideMargin = 20;
+    const layout = await heading.evaluate((element) => {
+      const bounds = (node: Element) => {
+        const { left, width, right } = node.getBoundingClientRect();
+        return { left, width, right };
+      };
+      return {
+        innerWidth: window.innerWidth,
+        clientWidth: document.documentElement.clientWidth,
+        body: bounds(document.body),
+        main: bounds(element.closest("main")!),
+        h1: bounds(element),
+      };
+    });
+    const { body, h1 } = layout;
+    const diagnostic = `Medidas da Home em px: ${JSON.stringify(layout)}`;
+    expect(h1.width, diagnostic).toBe(body.width - 2 * sideMargin);
+    expect(h1.left - body.left, diagnostic).toBe(sideMargin);
+    expect(body.right - h1.right, diagnostic).toBe(sideMargin);
   }
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(24, 25, 27)");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expectNoHorizontalOverflow(page);
 }
 
 test.describe("HTML pré-renderizado", () => {
@@ -36,7 +64,7 @@ test.describe("HTML pré-renderizado", () => {
   test("entrega a Home sem JavaScript", async ({ page }) => {
     await checkHome(page);
     await expect(page.getByRole("navigation").getByRole("link")).toHaveCount(4);
-    await expect(page.getByRole("article")).toHaveCount(3);
+    await expect(page.getByRole("article")).toHaveCount(projects.length);
     await expect(page.locator("#projetos > div")).toHaveCSS("opacity", "1");
     await expect(page.getByRole("contentinfo").getByRole("link")).toHaveCount(3);
   });
@@ -168,11 +196,13 @@ test("projetos e mídias locais sem IntersectionObserver", async ({ page }) => {
   await page.addInitScript(() => Reflect.deleteProperty(window, "IntersectionObserver"));
   await page.goto("/");
   await page.waitForFunction(() => history.scrollRestoration === "manual");
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("article")).toHaveCount(projects.length);
   await expect(page.locator("#projetos > div")).toHaveCSS("opacity", "1");
   await page.locator("#projetos").scrollIntoViewIfNeeded();
   await page.locator("#tecnologias").scrollIntoViewIfNeeded();
-  await expect(page.locator("main img")).toHaveCount(14);
+  await expect(page.locator("main img")).toHaveCount(
+    projects.length + technologies.length + studying.length,
+  );
   await expect
     .poll(() =>
       page.evaluate(() =>
@@ -188,9 +218,9 @@ test("preserva títulos, setas e acesso aos canais em janelas menores", async ({
   await page.goto("/");
   await page.waitForFunction(() => history.scrollRestoration === "manual");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expectNoHorizontalOverflow(page);
   const titles = page.locator("article h3");
-  await expect(titles).toHaveCount(3);
+  await expect(titles).toHaveCount(projects.length);
   expect(
     await titles.evaluateAll((headings) =>
       headings.every((heading) => {
@@ -215,4 +245,43 @@ test("preserva títulos, setas e acesso aos canais em janelas menores", async ({
   await expect(email).toBeInViewport({ ratio: 1 });
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
+});
+
+test("cada card abre seu projeto pela capa ou pelo título", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#projetos article");
+  const approved = [
+    ["rodriplanejados", "RodriPlanejados"],
+    ["gerenciador", "Gerenciador de pedidos e recibos"],
+    ["organizador-cli", "Organizador de documentos via CLI"],
+  ] as const;
+  await expect(cards).toHaveCount(projects.length);
+  await expect(cards.locator("h3")).toHaveText(projects.map(({ title }) => title));
+  expect(projects.slice(0, approved.length).map(({ slug, title }) => [slug, title])).toEqual(
+    approved,
+  );
+  for (const [index, { slug, title, demo }] of projects.entries()) {
+    await page.waitForFunction(() => history.scrollRestoration === "manual");
+    const card = cards.filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+    const link = card.getByRole("link");
+    await expect(link).toHaveAttribute("href", `/projetos/${slug}`);
+    if (page.viewportSize()?.width === 390) {
+      await link.getByRole("heading").click();
+    } else {
+      await link.getByRole("img").click();
+    }
+    await expect(page).toHaveURL(`/projetos/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page.getByRole("heading", { name: "Resultado", exact: true })).toBeVisible();
+    if (index < approved.length) {
+      await expect(page.locator("video")).toHaveAttribute(
+        "src",
+        `/images/projects/${slug}/${slug}-demo.mp4`,
+      );
+    } else if ("video" in demo) {
+      await expect(page.locator("video")).toHaveAttribute("src", demo.video);
+    }
+    await page.goBack();
+    await expect(page).toHaveURL("/");
+  }
 });
