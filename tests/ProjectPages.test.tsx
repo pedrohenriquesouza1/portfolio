@@ -76,12 +76,13 @@ function expectAccess({ site, repository }: Project) {
   if (!site && !repository) expect(section).toBeNull();
   else expect(section).toBeTruthy();
   for (const [name, url] of [
-    ["Ver projeto", site],
-    ["Ver código", repository],
+    [repository ? "Ver Projeto" : "Ver projeto", site],
+    ["Ver Repositório", repository],
   ] as const) {
     const link = screen.queryByRole("link", { name });
     if (url) {
       expect(link?.getAttribute("href")).toBe(url);
+      expect(link?.classList.contains("cta")).toBe(url === (site ?? repository));
       expect(section?.contains(link)).toBe(true);
     } else expect(link).toBeNull();
   }
