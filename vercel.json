@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build",
+  "buildCommand": "VITE_SOCIAL_IMAGE_ORIGIN=https://portfolio-sano.vercel.app npm run build",
   "outputDirectory": "build/client",
   "headers": [
     {

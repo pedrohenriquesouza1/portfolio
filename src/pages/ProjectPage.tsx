@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArticleText } from "../components/ArticleText";
+import { PageMetadata } from "../components/PageMetadata";
 import { ProjectVideo } from "../components/ProjectVideo";
 import { readProject } from "../data/projectContent";
 import { technologyIcons } from "../data/technologies";
@@ -24,8 +25,11 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
 
   return (
     <article className="project-page">
-      <title>{`${title} · ${name}`}</title>
-      <meta name="description" content={summary} />
+      <PageMetadata
+        path={`/projetos/${project.slug}`}
+        title={`${title} · ${name}`}
+        description={summary}
+      />
       <header>
         <time className="text-sm text-action" dateTime={String(year)}>
           {year}
