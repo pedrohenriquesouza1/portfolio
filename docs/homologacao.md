@@ -1,5 +1,7 @@
 # Homologação técnica • phsouza.dev
 
+O registro de 27/12 preserva a avaliação original. Para o estado atualizado, consultar os [ajustes finais da Fase 6](#ajustes-finais-da-fase-6).
+
 ## Escopo e rastreabilidade
 
 O portfólio apresenta o serviço de desenvolvimento web, o perfil profissional, três estudos de caso e os canais de contato. O desenvolvimento começou em 21/12/2026, conforme o registro inicial de implementação. A homologação desta rodada começou e terminou em 27/12/2026. As datas e horas deste relatório seguem America/Sao_Paulo.
@@ -210,3 +212,35 @@ Nenhum P0 identificado nos fluxos testados. As prioridades referem-se ao risco p
 **Aprovação parcial.** Os fluxos principais funcionaram para visitantes nos cenários testados. A base local pode seguir para revisão técnica. A divulgação ampla do endereço temporário e a liberação definitiva ainda não são recomendadas. A Vercel falhou nas URLs inválidas e continua indexável. As metas de desempenho não foram atingidas de forma consistente. A validação com tecnologias assistivas e a preparação final de SEO estão incompletas. A compatibilidade com Pages é documental.
 
 A inspeção de tráfego real e o rollback em produção não se aplicam a esta rodada sem lançamento definitivo. O PageSpeed Insights ficou bloqueado por cota. A homologação de laboratório não abrange outros navegadores ou dispositivos físicos.
+
+## Ajustes finais da Fase 6
+
+**28/12/2026 · `fix/final-ajustments` · base `767e3b1`.** Esta seção atualiza os achados de 27/12. Os resultados anteriores permanecem como histórico. A revisão local está pronta para uma nova homologação na Vercel. A confirmação de entrega pública depende de publicação pelo responsável.
+
+### Correções e evidências
+
+- **AJ-01 · H06-01 · Configurado, pendente de validação remota.** Na revisão pública consultada, `/ausente` e `/projetos/ausente` ainda devolviam HTTP 200 com o fallback de 1.700 bytes, sem título nem conteúdo principal. O arquivo `/404.html` existia e continha a mensagem. A origem exata da reescrita no host não foi confirmada. O [vercel.json](../vercel.json) seleciona o [preset estático Other](https://vercel.com/docs/project-configuration/vercel-json) com `framework: null` e saída `build/client`. Sem reescrita geral, a [resolução estática da Vercel](https://vercel.com/docs/routing/custom-404-pages) pode usar o `404.html` da raiz para páginas ausentes. O React Router continua pré-renderizando os cinco índices e o erro. Oito testes locais de 404 passaram com e sem JS em dois tamanhos. O preview do Vite não executa as regras da Vercel.
+- **AJ-02 · H06-02 · Configurado, pendente de validação remota.** O mesmo arquivo aplica `X-Robots-Tag: noindex` a todos os caminhos somente quando o host é `portfolio-sano.vercel.app`. A resposta pública anterior não tinha a diretiva. A regra HTTP mantém o acesso por link e permite que [rastreadores leiam a diretiva](https://developers.google.com/search/docs/crawling-indexing/block-indexing). Outros aliases não são cobertos por essa condição. O HTML das cinco rotas não recebeu noindex. A página de erro conserva sua própria diretiva.
+- **AJ-03 · H06-03 · Verificado localmente.** Faltavam canonical, compartilhamento e sitemap. [PageMetadata](../src/components/PageMetadata.tsx) reúne os metadados usados por HomePage, AboutPage e ProjectPage, com os títulos e descrições existentes. Canonical e `og:url` usam sempre a origem de [site.ts](../src/data/site.ts). [react-router.config.ts](../react-router.config.ts) gera o XML a partir das mesmas cinco rotas públicas da pré-renderização. [robots.txt](../public/robots.txt) referencia o sitemap definitivo e preserva a exclusão do fallback. A consulta pública já encontrou o robots anterior em texto simples, mas o sitemap ainda devolvia HTML.
+- **AJ-04 · H06-03 · Verificado localmente.** A [imagem institucional](../public/images/og-portfolio.jpg) fornecida em JPEG, 1200 × 630 e 68.053 bytes, chegou intacta à saída. O [comando de build da Vercel](../vercel.json) define [VITE_SOCIAL_IMAGE_ORIGIN](https://vite.dev/guide/env-and-mode) apenas para a imagem de Open Graph e X. O endereço temporário é `https://portfolio-sano.vercel.app/images/og-portfolio.jpg`. No build padrão, a URL é `https://phsouza.dev/images/og-portfolio.jpg`. O recurso público anterior ainda respondia com HTML. A prévia real de compartilhamento depende da disponibilidade da imagem no host.
+- **AJ-06 · H06-06 · Investigação concluída sem alteração.** Em uma passagem por rota no Chrome local a 390 × 844, a Home solicitou nove scripts, o Sobre nove e cada projeto onze. Nenhuma URL de script foi requisitada duas vezes na mesma entrada. Houve uma requisição de fonte por página. A imagem social não foi baixada pelo navegador durante a visita e ArticleText só apareceu nas internas. O observador de tarefas longas registrou até 194 ms no início da Home. Não se isolou trabalho dispensável com correção pequena e benefício demonstrável dentro do limite de dez minutos. As medições originais continuam como referência. Não houve nova rodada de Lighthouse nem alteração da hidratação.
+- **AJ-07 · Verificado localmente.** Faltavam os destinos de Pedidos e da CLI. Os respectivos registros de [projetos](../src/data/projects/), os rótulos em [pt-BR.ts](../src/locales/pt-BR.ts) e a seção de acesso de [ProjectPage](../src/pages/ProjectPage.tsx) priorizam o site quando existe e o repositório quando é o único destino. Em Pedidos, o segundo link fica centralizado abaixo do CTA com sublinhado no hover e foco visível. Rodri conserva o botão e `https://rodriplanejados.com.br`. Os quatro destinos externos responderam HTTP 200 com títulos compatíveis. Foram verificados links, centralização, contraste visual, hover, foco e ausência de overflow nas três páginas a 320, 390, 768, 1350 e 1920 px.
+- **AJ-05 e AJ-08 · Fora do escopo por decisão do responsável.** A revisão de privacidade já havia sido realizada pelo responsável. Não houve nova inspeção de conteúdo das mídias nem alteração dos GIFs, vídeos, capas ou cards.
+
+### Validação integrada e histórico
+
+As propriedades usadas no `vercel.json` passaram na validação local contra o [schema oficial](https://openapi.vercel.sh/vercel.json). A validação foi restrita a esses campos porque o schema completo contém definições de funções incompatíveis com o draft declarado. Os dois builds foram conferidos sem execução de JS, incluindo títulos e descrições individuais, canonical, Open Graph, Twitter/X, imagem e XML com cinco URLs únicas. No preview, robots, sitemap e imagem retornaram 200 com tipos `text/plain`, `text/xml` e `image/jpeg`. O teste de navegação também conferiu a atualização da canônica entre projetos.
+
+Passaram `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test` (20/20), `npm run build`, `npm run test:e2e -- --output=test-results/e2e` (68/68) e `git diff --check`. As mudanças em [ProjectPages.test.tsx](../tests/ProjectPages.test.tsx) verificam a ação principal e os rótulos. Os [testes de páginas internas](../tests/e2e/internal-pages.spec.ts) cobrem também os metadados na entrada direta, na recarga e na navegação.
+
+| Commit local | Ajustes                                                                                   |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| `25d2b5e`    | AJ-01 e AJ-02 · fix(vercel): usa a saída estática e limita noindex ao host de homologação |
+| `0facc96`    | AJ-03 e AJ-04 · feat(seo): gera sitemap e metadados de compartilhamento das cinco páginas |
+| `b64f8a8`    | AJ-07 · feat(projetos): destaca o acesso principal e inclui os repositórios               |
+
+### Verificações após publicação pelo responsável
+
+1. Na Vercel, confirmar a revisão e testar as cinco rotas diretamente, por recarga e por navegação interna. Consultar os dois caminhos ausentes com `Accept: text/html`. Exigir HTTP 404, título, mensagem e retorno à Home mesmo sem JS. Se persistir HTTP 200, rever regras externas de roteamento e o diretório publicado antes de mudar a aplicação.
+2. No host temporário, verificar o cabeçalho noindex e os tipos de conteúdo de robots, sitemap e JPEG. Conferir no HTML inicial as canônicas definitivas, a imagem temporária e as prévias sociais. Testar os novos acessos aos projetos.
+3. No Cloudflare Pages, gerar um novo build com `npm run build` sem `VITE_SOCIAL_IMAGE_ORIGIN`. Evitar reutilizar os arquivos gerados para a Vercel. Confirmar a ausência de noindex HTTP e HTML nas cinco páginas válidas, a origem `https://phsouza.dev` inclusive para a imagem e o sitemap, e concluir a validação real de rotas do AUD-08. Nenhuma configuração externa ou publicação foi realizada.
