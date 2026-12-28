@@ -2,6 +2,8 @@ import type { Project } from "../../types/project";
 
 export const gerenciador = {
   slug: "gerenciador",
+  site: "https://gestao-revendedora.vercel.app/",
+  repository: "https://github.com/pedrohenriquesouza1/gestao-revendedora",
   year: 2026,
   technologies: ["JavaScript", "localStorage", "jsPDF", "jsPDF-AutoTable"],
   demo: {

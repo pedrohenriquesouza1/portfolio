@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArticleText } from "../components/ArticleText";
+import { PageMetadata } from "../components/PageMetadata";
 import { ProjectVideo } from "../components/ProjectVideo";
 import { readProject } from "../data/projectContent";
 import { technologyIcons } from "../data/technologies";
@@ -19,13 +20,17 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
   const index = projects.findIndex((item) => item.slug === project.slug);
   const next = index >= 0 ? projects[index + 1] : undefined;
   const { title, summary, year, cover, alt, technologies, demo, site, repository } = project;
+  const siteLabel = repository ? internal.siteWithRepository : internal.site;
   const { description, story, result } = readProject(project);
   const gif = "gif" in demo ? demo.gif : undefined;
 
   return (
     <article className="project-page">
-      <title>{`${title} · ${name}`}</title>
-      <meta name="description" content={summary} />
+      <PageMetadata
+        path={`/projetos/${project.slug}`}
+        title={`${title} · ${name}`}
+        description={summary}
+      />
       <header>
         <time className="text-sm text-action" dateTime={String(year)}>
           {year}
@@ -99,14 +104,12 @@ export default function ProjectPage({ project: providedProject }: { project?: Pr
       {(site || repository) && (
         <section aria-labelledby="project-access" className="mt-14 text-center">
           <h2 id="project-access">{internal.access}</h2>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
-            {site && (
-              <a className="cta min-h-14 px-8 text-base md:text-lg" href={site}>
-                {internal.site}
-              </a>
-            )}
-            {repository && (
-              <a className="text-action underline underline-offset-4" href={repository}>
+          <div className="mt-6 flex flex-col items-center gap-5">
+            <a className="cta min-h-14 px-8 text-base md:text-lg" href={site ?? repository}>
+              {site ? siteLabel : internal.repository}
+            </a>
+            {site && repository && (
+              <a className="text-title underline-offset-4 hover:underline" href={repository}>
                 {internal.repository}
               </a>
             )}

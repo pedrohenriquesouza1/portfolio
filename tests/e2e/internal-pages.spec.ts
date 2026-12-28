@@ -36,6 +36,19 @@ for (const javaScriptEnabled of [false, true]) {
           if (javaScriptEnabled) await ready(page);
           await expect(page.locator("h1")).toHaveText(title);
           expect((await page.title()).toLowerCase()).toContain(title.toLowerCase());
+          const canonical = `https://phsouza.dev${path}`;
+          await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+            "href",
+            canonical,
+          );
+          await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute(
+            "content",
+            canonical,
+          );
+          await expect(page.locator('head meta[name="twitter:card"]')).toHaveAttribute(
+            "content",
+            "summary_large_image",
+          );
           expect(
             await page.evaluate(
               () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
@@ -136,6 +149,10 @@ test("percorre os projetos na ordem editorial e volta à seção", async ({ page
   await ready(page);
   for (const [index, project] of projects.entries()) {
     await expect(page.locator("h1")).toHaveText(project.title);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://phsouza.dev/projetos/${project.slug}`,
+    );
     const link = page.getByRole("link", { name: internal.nextProject });
     const next = projects[index + 1];
     if (next) {
