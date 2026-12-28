@@ -2,6 +2,7 @@ import type { Project } from "../../types/project";
 
 export const organizador = {
   slug: "organizador-cli",
+  repository: "https://github.com/pedrohenriquesouza1/organizador-cli",
   year: 2026,
   technologies: ["TypeScript", "Node.js", "Inquirer", "Chalk", "Jest"],
   demo: {

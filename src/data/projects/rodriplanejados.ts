@@ -9,7 +9,7 @@ export const rodriPlanejados = {
     aspectRatio: "1152 / 792",
     description: "Percorrer os ambientes e abrir a galeria.",
   },
-  site: "https://rodriplanejados.vercel.app/",
+  site: "https://rodriplanejados.com.br", //MANTER ESSA URL (retirar comentário depois). TAMBÉM faça o commit dela no final
   title: "RodriPlanejados",
   summary:
     "O site reúne projetos de móveis planejados por ambiente e permite pedir um orçamento pelo WhatsApp.",
